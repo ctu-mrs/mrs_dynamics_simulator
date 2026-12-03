@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+
+  <name>mrs_dynamics_simulator_plugins</name>
+
+  <version>0.1.0</version>
+  <description>Example world and robot plugins for the MRS Dynamics Simulator</description>
+
+  <maintainer email="tomas.baca@fel.cvut.cz">klaxalk</maintainer>
+
+  <license>BSD 3-Clause</license>
+
+  <author email="tomas.baca@fel.cvut.cz">klaxalk</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>pluginlib</depend>
+  <depend>eigen</depend>
+
+  <depend>mrs_lib</depend>
+  <depend>mrs_dynamics_simulator</depend>
+  <depend>mrs_dynamics_simulator_vehicles</depend>
+
+  <!-- Linters -->
+  <test_depend>ament_cmake_clang_format</test_depend>
+  <test_depend>ament_cmake_xmllint</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>

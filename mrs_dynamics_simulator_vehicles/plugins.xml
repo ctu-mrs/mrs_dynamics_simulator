@@ -1,0 +1,27 @@
+<class_libraries>
+
+  <library path="MrsDynamicsSimulatorVehicles_Multirotor">
+    <class type="mrs_dynamics_simulator_vehicles::Multirotor" base_class_type="mrs_dynamics_simulator::Vehicle">
+      <description>Multirotor UAV with embedded flight controllers, mrs_msgs HW API commands (wraps mrs_multirotor_simulator_core).</description>
+    </class>
+  </library>
+
+  <library path="MrsDynamicsSimulatorVehicles_FixedWing">
+    <class type="mrs_dynamics_simulator_vehicles::FixedWing" base_class_type="mrs_dynamics_simulator::Vehicle">
+      <description>Fixed-wing aircraft, control surfaces + throttle commands.</description>
+    </class>
+  </library>
+
+  <library path="MrsDynamicsSimulatorVehicles_Marine">
+    <class type="mrs_dynamics_simulator_vehicles::Marine" base_class_type="mrs_dynamics_simulator::Vehicle">
+      <description>Marine vehicle (surface vessel or underwater vehicle), thruster commands.</description>
+    </class>
+  </library>
+
+  <library path="MrsDynamicsSimulatorVehicles_Rocket">
+    <class type="mrs_dynamics_simulator_vehicles::Rocket" base_class_type="mrs_dynamics_simulator::Vehicle">
+      <description>Rocket with a gimballed throttleable engine and roll control.</description>
+    </class>
+  </library>
+
+</class_libraries>

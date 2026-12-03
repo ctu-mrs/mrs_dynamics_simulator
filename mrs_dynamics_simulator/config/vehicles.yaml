@@ -1,0 +1,22 @@
+# The vehicles to spawn. Any mix of vehicle types can be simulated at once.
+#
+# <vehicle_name>:
+#   plugin: the pluginlib class of the vehicle type
+#   model:  the model of the vehicle, its parameters are under "<model>/..."
+#   spawn:  x, y, z [m], heading [rad], optionally roll, pitch [rad] and forward_velocity [m/s]
+#
+# Each vehicle publishes and subscribes under ~/<vehicle_name>/...
+
+vehicle_names: [
+  "uav1",
+]
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  plugins: [] # robot plugins, see mrs_dynamics_simulator_plugins/config/plugins_demo.yaml
+  spawn:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    heading: 0.0

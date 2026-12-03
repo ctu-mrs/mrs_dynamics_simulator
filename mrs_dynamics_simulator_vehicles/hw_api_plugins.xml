@@ -1,0 +1,5 @@
+<library path="MrsDynamicsSimulatorVehicles_MultirotorHwApiPlugin">
+  <class type="mrs_dynamics_simulator_hw_api_plugin::Api" base_class_type="mrs_uav_hw_api::MrsUavHwApi">
+    <description>MRS UAV System HW API for the multirotors of the MRS Dynamics Simulator</description>
+  </class>
+</library>

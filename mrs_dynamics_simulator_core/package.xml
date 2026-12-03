@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+
+  <name>mrs_dynamics_simulator_core</name>
+
+  <version>0.1.0</version>
+  <description>ROS-independent dynamics models (generic 6-DOF rigid body, fixed-wing, marine vehicles, rockets) of the MRS Dynamics Simulator</description>
+
+  <maintainer email="tomas.baca@fel.cvut.cz">klaxalk</maintainer>
+
+  <license>BSD 3-Clause</license>
+
+  <author email="tomas.baca@fel.cvut.cz">klaxalk</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>mrs_cmake</buildtool_depend>
+
+  <depend>eigen</depend>
+
+  <test_depend>mrs_cmake</test_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+
+  <!-- Linters -->
+  <test_depend>ament_cmake_clang_format</test_depend>
+  <test_depend>ament_cmake_xmllint</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>

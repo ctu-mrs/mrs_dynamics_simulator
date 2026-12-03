@@ -1,0 +1,186 @@
+# the rate of stepping the simulation
+simulation_rate: 250.0 # Hz
+
+# the rate of publishing of /clock
+clock_rate: 500.0 # Hz, should be >= simulation_rate, ideally in whole multiples of simulation_rate
+
+# when true, the simulation time will get initialized from wall time
+sim_time_from_wall_time: true
+
+frames:
+  world:
+    name: "simulator_origin"
+
+# names of the world plugins to load, each name must have a "<name>/address" entry
+world_plugins: []
+
+# robot plugins are attached per robot: "<vehicle_name>/plugins: [<plugin_name>, ...]",
+# each name must have a "<plugin_name>/address" entry, the plugin's params are under
+# "robot_plugin/<vehicle_name>/<plugin_name>/...", see mrs_dynamics_simulator_plugins
+
+dynamic:
+
+  realtime_factor: 1.0 # [-]
+  paused: false
+
+  collisions:
+
+    enabled: false
+    crash: false
+
+    # if crash==false, then the collisions are elastic
+    rebounce: 100.0
+
+  robot_plugins:
+
+    # neighbor search radius for the robot plugins, shared by all the robots [m]
+    neighbor_radius: 10.0
+
+  # wind velocity in the world frame [m/s], affects the aerodynamics of the vehicles that model it
+  wind:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+
+environment:
+
+  g: 9.81               # [m/s^2]
+  air_density: 1.225    # [kg/m^3]
+  water_density: 1000.0 # [kg/m^3]
+
+  # height of the solid ground outside of the water bodies [m]
+  ground_z: 0.0
+
+  # water current in the world frame [m/s], applies under the water surface
+  current: [0.0, 0.0, 0.0]
+
+  # axis-aligned boxes of water, inside them, the ground is at bottom_z
+  # each name needs an entry under "environment/water_body/<name>"
+  water_bodies: []
+
+  # water_body:
+  #   lake:
+  #     x_min: -50.0
+  #     x_max: 50.0
+  #     y_min: -50.0
+  #     y_max: 50.0
+  #     surface_z: 0.0
+  #     bottom_z: -20.0
+
+# defaults for all the vehicles, each can be overridden per vehicle by "<vehicle_name>/<key>"
+vehicle_defaults:
+
+  # after this time without an input, the vehicle's inputs are reset to a safe value
+  input_timeout: 1.0 # [s]
+
+  # when false, the vehicle is frozen until it receives an input (and again after the input timeouts)
+  iterate_without_input: true
+
+  # publish the world -> <name>/<body_frame> tf
+  # * false by default, as with the MRS UAV System, the body frame (fcu) is a child of the estimation frames
+  # * enable it for a standalone simulation, e.g., to see the vehicles in rviz
+  publish_tf: false
+
+  # prefix the world frame with the vehicle's name, i.e., "<name>/<frames/world/name>"
+  prefix_world_frame: false
+
+  # randomize the spawn location, +- the bounds around the configured spawn point, and the heading
+  spawn_randomization:
+    enabled: false
+    bounds:
+      x: 15.0 # [m]
+      y: 15.0 # [m]
+      z: 0.0  # [m]
+
+  publishers:
+    odometry: true
+    imu: true # the main IMU, ~/<vehicle_name>/imu
+    on_ground: true
+
+  # | ------------------------- main IMU ------------------------- |
+
+  # * published as ~/<vehicle_name>/imu, located in the origin of the body frame
+  # * can be overridden per vehicle by "<vehicle_name>/imu/..."
+  imu:
+
+    # also publish the noiseless measurement as ~/<vehicle_name>/imu_default
+    publish_noiseless: true
+
+    noise:
+
+      # can be toggled in runtime using the ~/<vehicle_name>/set_imu_noise service
+      enabled: true
+
+      # name of the FIR noise-shaping filter from 'imu_noise_filters' (see imu_noise_filters.yaml)
+      # "none" = no shaping, white gaussian noise with the bias/stddev in physical units is added directly
+      # * the filter is loaded only when the noise gets enabled (here or by the service)
+      #
+      # ! when a shaping filter is used, the bias and stddev are the parameters of the noise **before**
+      # ! the filtering, i.e., they are not in the physical units, the resulting noise is however linear in them
+      # * "measured_250hz" matches 'simulation_rate: 250.0', use "measured" for 1 kHz (with 2x the stddevs below)
+      shaping_filter: "measured_250hz"
+
+      # the bias and stddev can be changed in runtime using the services
+      # ~/<vehicle_name>/set_accel_bias, ~/<vehicle_name>/set_accel_stddev
+      accel:
+        bias: -0.024397085561010813
+        stddev: 0.008501694171029146 # = 0.5 * the 1 kHz value 0.017003388342058293
+
+      # the bias and stddev can be changed in runtime using the services
+      # ~/<vehicle_name>/set_gyro_bias, ~/<vehicle_name>/set_gyro_stddev
+      gyro:
+        bias: -0.000623120592237621
+        stddev: 0.0005631477748114335 # = 0.5 * the 1 kHz value 0.001126295549622867
+
+        # when enabled, the z axis of the gyro uses this bias instead of 'gyro/bias'
+        separate_z_bias:
+          enabled: true
+          bias: 0.0
+
+# | ---------------------- additional IMUs --------------------- |
+
+# * any number of additional IMUs can be placed anywhere on a vehicle, under "<vehicle_name>/additional_imus"
+# * each IMU is published as ~/<vehicle_name>/imu_<name>
+# * the measurement is computed as if the IMU was rigidly attached to the body at the given pose,
+#   i.e., it includes the centripetal and tangential accelerations due to its offset from the body frame
+#   origin, and its orientation (+ angular velocity, linear acceleration) is expressed in its own frame
+# * noise services: ~/<vehicle_name>/imu_<name>/{set_noise,set_accel_bias,set_accel_stddev,set_gyro_bias,set_gyro_stddev}
+#
+# uav1:
+#   additional_imus:
+#
+#     names: ["lidar", "camera"]
+#
+#     lidar:
+#
+#       # [optional] the frame name (prefixed with "<vehicle_name>/"), default = "imu_<name>"
+#       frame: "imu_lidar"
+#
+#       # [optional] publish the static tf from the body frame to the IMU frame, default = true
+#       publish_tf: true
+#
+#       # the pose of the IMU in the body frame
+#       position: [0.1, 0.0, 0.05] # [m], x, y, z
+#       orientation: [0.0, 0.0, 1.5708] # [rad], roll, pitch, yaw (extrinsic, same convention as tf)
+#
+#       # [optional] also publish the noiseless measurement as ~/<vehicle_name>/imu_<name>_default, default = true
+#       publish_noiseless: true
+#
+#       # [optional] all the noise params have the same meaning as for the main IMU
+#       # and default to the values of the vehicle's main IMU when not specified
+#       noise:
+#         enabled: true
+#         shaping_filter: "none"
+#         accel:
+#           bias: 0.0
+#           stddev: 0.05
+#         gyro:
+#           bias: 0.0
+#           stddev: 0.005
+#           separate_z_bias:
+#             enabled: false
+#             bias: 0.0
+#
+#     camera:
+#       position: [0.2, 0.0, -0.05]
+#       orientation: [0.0, 1.5708, 0.0]

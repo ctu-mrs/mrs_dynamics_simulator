@@ -1,0 +1,36 @@
+# A small vertical-takeoff-vertical-landing test rocket ("hopper"), 2 m tall.
+# The body z axis is the long axis of the rocket, the engine pushes along +z.
+
+hopper:
+
+  mass:
+    dry: 20.0        # [kg]
+    propellant: 10.0 # [kg]
+
+  # [Ixx, Iyy, Izz] with full tanks, scales with the mass as the propellant burns
+  inertia_full: [10.1, 10.1, 0.15] # [kg m^2]
+
+  collision_radius: 1.0 # [m]
+
+  ground_contact:
+    offset: 1.0 # [m], from the center of mass down to the landing legs
+    water_surface_is_solid: true
+
+  engine:
+    max_thrust: 600.0  # [N], thrust-to-weight ~2 at the liftoff
+    min_throttle: 0.0  # [-], below this the engine shuts down
+    isp: 200.0         # [s]
+    position: [0.0, 0.0, -1.0] # [m], the gimbal point
+    max_gimbal: 0.15   # [rad]
+    thrust_time_constant: 0.1 # [s]
+    gimbal_time_constant: 0.05 # [s]
+
+  roll_control:
+    max_torque: 5.0 # [Nm]
+
+  aero:
+    reference_area: 0.0314 # [m^2], cross-section
+    side_area: 0.4         # [m^2]
+    drag_coeff_axial: 0.5
+    drag_coeff_normal: 1.2
+    center_of_pressure: -0.3 # [m], body z, below the center of mass -> passively stable

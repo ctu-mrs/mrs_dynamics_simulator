@@ -1,0 +1,33 @@
+# do not modify these
+root: ./
+name: simulation
+socket_name: mrs
+attach: false
+tmux_options: -f <%= @settings["config"] %>
+# you can modify these
+startup_window: commands
+pre_window: export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+windows:
+  - router:
+      layout: tiled
+      panes:
+        - ros2 run rmw_zenoh_cpp rmw_zenohd
+  - simulator:
+      layout: tiled
+      panes:
+        - ros2 launch mrs_dynamics_simulator dynamics_simulator.launch.py custom_config:=$(ros2 pkg prefix mrs_dynamics_simulator)/share/mrs_dynamics_simulator/config/mixed_fleet.yaml
+  - commands:
+      layout: tiled
+      panes:
+        - 'history -s ros2 topic pub -r 10 /dynamics_simulator/uav1/position_cmd mrs_msgs/msg/HwApiPositionCmd \"{position: {x: 5.0, y: 0.0, z: 5.0}, heading: 0.0}\"'
+        - 'history -s ros2 topic pub -r 10 /dynamics_simulator/boat1/thruster_cmd mrs_dynamics_simulator_msgs/msg/ThrusterCmd \"{thrusters: [1.0, 0.8]}\"'
+        - 'history -s ros2 topic pub -r 10 /dynamics_simulator/rocket1/rocket_cmd mrs_dynamics_simulator_msgs/msg/RocketCmd \"{throttle: 0.6}\"'
+        - 'history -s ros2 topic pub -r 10 /dynamics_simulator/plane1/fixed_wing_cmd mrs_dynamics_simulator_msgs/msg/FixedWingCmd \"{elevator: -0.3, throttle: 0.4}\"'
+  - rviz:
+      layout: tiled
+      panes:
+        - ros2 run rviz2 rviz2 -d ./rviz.rviz
+  - reconfigure:
+      layout: tiled
+      panes:
+        - ros2 run rqt_reconfigure rqt_reconfigure

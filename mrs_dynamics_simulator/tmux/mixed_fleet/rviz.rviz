@@ -1,0 +1,45 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 10
+      Plane Cell Count: 30
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Vehicles
+      Enabled: true
+      Topic:
+        Value: /dynamics_simulator/markers
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 3
+      Show Names: false
+      Value: true
+  Enabled: true
+  Global Options:
+    Fixed Frame: simulator_origin
+    Frame Rate: 30
+  Name: root
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 180
+      Focal Point:
+        X: 20
+        Y: 0
+        Z: 0
+      Pitch: 0.6
+      Yaw: 3.9
+      Name: Current View
+Window Geometry:
+  Height: 1000
+  Width: 1600

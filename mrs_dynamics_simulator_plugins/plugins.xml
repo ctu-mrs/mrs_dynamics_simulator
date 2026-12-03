@@ -1,0 +1,33 @@
+<class_libraries>
+
+  <library path="MrsDynamicsSimulatorPlugins_RandomizePositionWorldPlugin">
+    <class type="mrs_dynamics_simulator_plugins::RandomizePositionWorldPlugin" base_class_type="mrs_dynamics_simulator::WorldPlugin">
+      <description>Randomizes the position of all the robots within a bounding box, triggered via dynamic reconfigure.</description>
+    </class>
+    <!-- the name from the MRS Multirotor Simulator, for compatibility with its configs -->
+    <class name="mrs_multirotor_simulator_plugins::RandomizePositionWorldPlugin" type="mrs_dynamics_simulator_plugins::RandomizePositionWorldPlugin" base_class_type="mrs_dynamics_simulator::WorldPlugin">
+      <description>Alias of mrs_dynamics_simulator_plugins::RandomizePositionWorldPlugin.</description>
+    </class>
+  </library>
+
+  <library path="MrsDynamicsSimulatorPlugins_BoidsRobotPlugin">
+    <class type="mrs_dynamics_simulator_plugins::BoidsRobotPlugin" base_class_type="mrs_dynamics_simulator::RobotPlugin">
+      <description>Boids flocking model (separation/alignment/cohesion) driving a multirotor through velocity-heading references.</description>
+    </class>
+    <!-- the name from the MRS Multirotor Simulator, for compatibility with its configs -->
+    <class name="mrs_multirotor_simulator_plugins::BoidsUavPlugin" type="mrs_dynamics_simulator_plugins::BoidsRobotPlugin" base_class_type="mrs_dynamics_simulator::RobotPlugin">
+      <description>Alias of mrs_dynamics_simulator_plugins::BoidsRobotPlugin.</description>
+    </class>
+  </library>
+
+  <library path="MrsDynamicsSimulatorPlugins_NeighborCountRobotPlugin">
+    <class type="mrs_dynamics_simulator_plugins::NeighborCountRobotPlugin" base_class_type="mrs_dynamics_simulator::RobotPlugin">
+      <description>Purely observational plugin for any robot type, logs how many robots are in the shared neighborhood.</description>
+    </class>
+    <!-- the name from the MRS Multirotor Simulator, for compatibility with its configs -->
+    <class name="mrs_multirotor_simulator_plugins::NeighborCountUavPlugin" type="mrs_dynamics_simulator_plugins::NeighborCountRobotPlugin" base_class_type="mrs_dynamics_simulator::RobotPlugin">
+      <description>Alias of mrs_dynamics_simulator_plugins::NeighborCountRobotPlugin.</description>
+    </class>
+  </library>
+
+</class_libraries>

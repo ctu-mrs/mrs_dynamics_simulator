@@ -1,0 +1,48 @@
+# Small catamaran USV inspired by the Maritime Robotics Otter (2 m long, two fixed thrusters).
+# Body frame FLU, the origin is the center of mass.
+
+otter:
+
+  mass: 55.0 # [kg]
+
+  inertia:
+    diagonal: [5.0, 18.0, 20.0] # [kg m^2]
+
+  # [u v w p q r], diagonal
+  added_mass: [5.0, 30.0, 50.0, 2.0, 7.0, 7.0]
+
+  collision_radius: 1.1 # [m]
+
+  ground_contact:
+    offset: 0.2 # [m], the keel
+
+  hull:
+    waterplane_area: 0.6 # [m^2], displaced volume = waterplane_area * submerged height
+    height: 0.4          # [m]
+    keel_z: -0.2         # [m], body z of the bottom of the hull
+    center_of_buoyancy: [0.0, 0.0, 0.0] # [m]
+    metacentric_height:
+      transverse: 1.0   # [m]
+      longitudinal: 2.0 # [m]
+
+  damping:
+    linear: [20.0, 40.0, 400.0, 30.0, 80.0, 20.0]
+    quadratic: [10.0, 50.0, 100.0, 5.0, 10.0, 10.0]
+
+  thrusters:
+
+    names: ["left", "right"]
+
+    left:
+      position: [-0.8, 0.4, -0.2] # [m]
+      direction: [1.0, 0.0, 0.0]
+      max_forward: 60.0 # [N]
+      max_reverse: 30.0 # [N]
+      time_constant: 0.2 # [s]
+
+    right:
+      position: [-0.8, -0.4, -0.2]
+      direction: [1.0, 0.0, 0.0]
+      max_forward: 60.0
+      max_reverse: 30.0
+      time_constant: 0.2

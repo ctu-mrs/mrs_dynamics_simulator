@@ -1,0 +1,60 @@
+# Shared by all the multirotor models. The model-specific params are in config/multirotor/<model>.yaml.
+
+multirotor:
+
+  # the ground collision of the multirotor model, the ground height comes from the simulator's environment
+  ground:
+    enabled: true
+
+  # * when enabled, this will place a temporary patch of ground just under the spawn location
+  # * this patch will disappear after the total_thrust > 0.9*hover_thrust
+  individual_takeoff_platform:
+    enabled: false
+
+  rangefinder:
+    enabled: true
+    frame: "garmin"
+    publish_tf: true # the static tf from the body frame
+    max_range: 40.0 # [m]
+
+  mixer:
+    desaturation: true
+
+  rate_controller:
+    kp: 4.0
+    kd: 0.04
+    ki: 0.0
+
+  attitude_controller:
+    kp: 6.0
+    kd: 0.05
+    ki: 0.01
+    max_rate_roll_pitch: 10.0 # rad/s
+    max_rate_yaw: 1.0 # rad/s
+
+  velocity_controller:
+    kp: 2.0
+    kd: 0.05
+    ki: 0.01
+    max_acceleration: 4.0 # m/s^2
+
+  position_controller:
+    kp: 2.0
+    kd: 0.15
+    ki: 0.2
+    max_velocity: 6.0 # m/s
+
+  # the input topics can be individually disabled
+  # * the params under "ground", "individual_takeoff_platform", "rangefinder" and "subscribers" can be
+  #   overridden per vehicle as "<vehicle_name>/...", e.g., "uav1/subscribers/position_cmd: false"
+  subscribers:
+    actuators_cmd: true
+    control_group_cmd: true
+    attitude_rate_cmd: true
+    attitude_cmd: true
+    acceleration_hdg_rate_cmd: true
+    acceleration_hdg_cmd: true
+    velocity_hdg_rate_cmd: true
+    velocity_hdg_cmd: true
+    position_cmd: true
+    tracker_cmd: true

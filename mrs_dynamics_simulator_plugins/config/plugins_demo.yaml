@@ -1,0 +1,100 @@
+# Demo of the world and robot plugins: a flock of multirotors (boids) above a lake with a boat.
+#
+#   ros2 launch mrs_dynamics_simulator dynamics_simulator.launch.py \
+#     custom_config:=$(ros2 pkg prefix mrs_dynamics_simulator_plugins)/share/mrs_dynamics_simulator_plugins/config/plugins_demo.yaml
+#
+# * the boids keep away from every robot, but flock only with the multirotors
+# * randomize the positions: rqt_reconfigure -> dynamics_simulator/world_plugin/randomize_position -> dynamic/trigger
+
+# standalone simulation, show the vehicles in rviz via tf
+vehicle_defaults:
+  publish_tf: true
+
+dynamic:
+  robot_plugins:
+    neighbor_radius: 25.0 # [m]
+
+environment:
+  water_bodies: ["lake"]
+  water_body:
+    lake:
+      x_min: -30.0
+      x_max: 30.0
+      y_min: -30.0
+      y_max: 30.0
+      surface_z: 0.0
+      bottom_z: -10.0
+
+world_plugins: ["randomize_position"]
+
+randomize_position:
+  address: "mrs_dynamics_simulator_plugins::RandomizePositionWorldPlugin"
+
+# | --------------------- the robot plugins -------------------- |
+
+# "<plugin_name>/address" is shared by all the robots using the plugin
+boids:
+  address: "mrs_dynamics_simulator_plugins::BoidsRobotPlugin"
+
+neighbor_count:
+  address: "mrs_dynamics_simulator_plugins::NeighborCountRobotPlugin"
+
+# the params of each instance are under "robot_plugin/<robot_name>/<plugin_name>/..."
+robot_plugin:
+  uav1:
+    boids: &boids_params
+      separation_weight: 1.5
+      alignment_weight: 1.0
+      cohesion_weight: 1.0
+      max_speed: 3.0 # [m/s]
+      perception_radius: 20.0 # [m]
+      separation_radius: 3.0  # [m]
+      cruise_altitude: 5.0    # [m]
+      altitude_bias_weight: 2.0
+  uav2:
+    boids: *boids_params
+  uav3:
+    boids: *boids_params
+  uav4:
+    boids: *boids_params
+
+world_plugin:
+  randomize_position:
+    bounds:
+      x: 20.0
+      y: 20.0
+      z: 10.0
+
+# | ------------------------- the robots ----------------------- |
+
+vehicle_names: ["uav1", "uav2", "uav3", "uav4", "boat1"]
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  plugins: ["boids", "neighbor_count"]
+  spawn: {x: -6.0, y: -6.0, z: 0.0, heading: 0.0}
+
+uav2:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  plugins: ["boids"]
+  spawn: {x: 6.0, y: -6.0, z: 0.0, heading: 0.0}
+
+uav3:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  plugins: ["boids"]
+  spawn: {x: 6.0, y: 6.0, z: 0.0, heading: 0.0}
+
+uav4:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  plugins: ["boids"]
+  spawn: {x: -6.0, y: 6.0, z: 0.0, heading: 0.0}
+
+boat1:
+  plugin: "mrs_dynamics_simulator_vehicles::Marine"
+  model: "otter"
+  plugins: ["neighbor_count"]
+  spawn: {x: 0.0, y: 0.0, z: 0.0, heading: 0.0}

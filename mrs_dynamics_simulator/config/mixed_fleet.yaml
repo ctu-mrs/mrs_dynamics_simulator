@@ -1,0 +1,75 @@
+# Example: all the vehicle types in one simulation, with a lake for the marine vehicles.
+#
+# Load it as the custom config:
+#   ros2 launch mrs_dynamics_simulator dynamics_simulator.launch.py custom_config:=$(ros2 pkg prefix mrs_dynamics_simulator)/share/mrs_dynamics_simulator/config/mixed_fleet.yaml
+
+environment:
+
+  water_bodies: ["lake"]
+
+  water_body:
+    lake:
+      x_min: 20.0
+      x_max: 120.0
+      y_min: -50.0
+      y_max: 50.0
+      surface_z: 0.0
+      bottom_z: -15.0
+
+vehicle_names: [
+  "uav1",
+  "plane1",
+  "boat1",
+  "rov1",
+  "rocket1",
+]
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn:
+    x: 0.0
+    y: 0.0
+    z: 0.0
+    heading: 0.0
+
+plane1:
+  plugin: "mrs_dynamics_simulator_vehicles::FixedWing"
+  model: "aerosonde"
+  spawn:
+    x: -100.0
+    y: 0.0
+    z: 100.0
+    heading: 0.0
+    forward_velocity: 25.0 # [m/s], launched in the air
+
+boat1:
+  plugin: "mrs_dynamics_simulator_vehicles::Marine"
+  model: "otter"
+  spawn:
+    x: 40.0
+    y: 0.0
+    z: 0.0
+    heading: 0.0
+
+rov1:
+  plugin: "mrs_dynamics_simulator_vehicles::Marine"
+  model: "bluerov2_heavy"
+  spawn:
+    x: 60.0
+    y: 10.0
+    z: -5.0
+    heading: 1.57
+
+rocket1:
+  plugin: "mrs_dynamics_simulator_vehicles::Rocket"
+  model: "hopper"
+  spawn:
+    x: -20.0
+    y: 20.0
+    z: 0.0
+    heading: 0.0
+
+# standalone simulation, show the vehicles in rviz via tf
+vehicle_defaults:
+  publish_tf: true

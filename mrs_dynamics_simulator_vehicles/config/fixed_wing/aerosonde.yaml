@@ -1,0 +1,85 @@
+# Aerosonde UAV, parameters from R. W. Beard, T. W. McLain, "Small Unmanned Aircraft: Theory and Practice", 2012.
+# Body frame FLU (x forward, y left, z up), the aerodynamic coefficients are in the book's FRD convention.
+
+aerosonde:
+
+  mass: 13.5 # [kg]
+
+  inertia:
+    diagonal: [0.8244, 1.135, 1.759] # [kg m^2], [Ixx, Iyy, Izz]
+    products: [0.0, 0.1204, 0.0]     # [kg m^2], [Ixy, Ixz, Iyz]
+
+  collision_radius: 1.5 # [m]
+
+  ground_contact:
+    offset: 0.1 # [m], from the center of mass down to the landing gear
+    water_surface_is_solid: true
+
+  geometry:
+    wing_area: 0.55     # [m^2]
+    wing_span: 2.8956   # [m]
+    wing_chord: 0.18994 # [m]
+
+  aero:
+
+    lift:
+      CL_0: 0.28
+      CL_alpha: 3.45
+      CL_q: 0.0
+      CL_delta_e: -0.36
+      stall_M: 50.0
+      stall_alpha_0: 0.4712 # [rad]
+
+    drag:
+      CD_p: 0.0437
+      CD_q: 0.0
+      CD_delta_e: 0.0
+      oswald: 0.9
+
+    pitch:
+      Cm_0: -0.02338
+      Cm_alpha: -0.38
+      Cm_q: -3.6
+      Cm_delta_e: -0.5
+
+    side:
+      CY_0: 0.0
+      CY_beta: -0.98
+      CY_p: 0.0
+      CY_r: 0.0
+      CY_delta_a: 0.0
+      CY_delta_r: -0.17
+
+    roll:
+      Cl_0: 0.0
+      Cl_beta: -0.12
+      Cl_p: -0.26
+      Cl_r: 0.14
+      Cl_delta_a: 0.08
+      Cl_delta_r: 0.105
+
+    yaw:
+      Cn_0: 0.0
+      Cn_beta: 0.25
+      Cn_p: 0.022
+      Cn_r: -0.35
+      Cn_delta_a: 0.06
+      Cn_delta_r: -0.032
+
+  propulsion:
+    # thrust = 0.5 * rho * prop_area * prop_C * ((motor_k * throttle)^2 - airspeed^2)
+    prop_area: 0.2027 # [m^2]
+    prop_C: 1.0
+    motor_k: 80.0     # [m/s]
+    time_constant: 0.1 # [s]
+
+  actuators:
+    max_aileron: 0.4363  # [rad], for the command 1.0
+    max_elevator: 0.4363 # [rad]
+    max_rudder: 0.4363   # [rad]
+    time_constant: 0.03  # [s]
+
+  # applied at the start and after the input timeout: elevator trimmed for a ~25 m/s glide
+  failsafe:
+    elevator: -0.25
+    throttle: 0.0

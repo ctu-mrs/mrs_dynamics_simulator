@@ -1,0 +1,451 @@
+# A flock of 50 multirotors, every one with the boids and the neighbor counter robot plugins,
+# plus the randomize-position world plugin (rqt_reconfigure -> world_plugin/randomize_position -> dynamic/trigger).
+# Ported from the MRS Multirotor Simulator's mrs_plugins_demo, spawned on the same 5x5x2 grid so the flock forms in 3D.
+
+# standalone simulation, show the vehicles in rviz via tf
+vehicle_defaults:
+  publish_tf: true
+
+dynamic:
+  collisions:
+    enabled: false
+    crash: false
+  robot_plugins:
+    neighbor_radius: 5.0 # [m], shared by all the robots, dynamically-reconfigurable
+
+# | --------------------- world plugins --------------------- |
+
+world_plugins: ["randomize_position"]
+
+randomize_position:
+  address: "mrs_dynamics_simulator_plugins::RandomizePositionWorldPlugin"
+
+world_plugin:
+  randomize_position:
+    bounds:
+      x: 20.0
+      y: 20.0
+      z: 20.0
+
+# | --------------------- robot plugins --------------------- |
+
+boids:
+  address: "mrs_dynamics_simulator_plugins::BoidsRobotPlugin"
+
+neighbor_counter:
+  address: "mrs_dynamics_simulator_plugins::NeighborCountRobotPlugin"
+
+# the params of each instance: robot_plugin/<robot_name>/<plugin_name>/...
+robot_plugin:
+  uav1:
+    boids: &boids_gains
+      separation_weight: 1.5
+      alignment_weight: 1.0
+      cohesion_weight: 1.0
+      max_speed: 1.0
+      perception_radius: 10.0
+      separation_radius: 3.0
+      cruise_altitude: 5.0
+      altitude_bias_weight: 2.0
+  uav2:
+    boids: *boids_gains
+  uav3:
+    boids: *boids_gains
+  uav4:
+    boids: *boids_gains
+  uav5:
+    boids: *boids_gains
+  uav6:
+    boids: *boids_gains
+  uav7:
+    boids: *boids_gains
+  uav8:
+    boids: *boids_gains
+  uav9:
+    boids: *boids_gains
+  uav10:
+    boids: *boids_gains
+  uav11:
+    boids: *boids_gains
+  uav12:
+    boids: *boids_gains
+  uav13:
+    boids: *boids_gains
+  uav14:
+    boids: *boids_gains
+  uav15:
+    boids: *boids_gains
+  uav16:
+    boids: *boids_gains
+  uav17:
+    boids: *boids_gains
+  uav18:
+    boids: *boids_gains
+  uav19:
+    boids: *boids_gains
+  uav20:
+    boids: *boids_gains
+  uav21:
+    boids: *boids_gains
+  uav22:
+    boids: *boids_gains
+  uav23:
+    boids: *boids_gains
+  uav24:
+    boids: *boids_gains
+  uav25:
+    boids: *boids_gains
+  uav26:
+    boids: *boids_gains
+  uav27:
+    boids: *boids_gains
+  uav28:
+    boids: *boids_gains
+  uav29:
+    boids: *boids_gains
+  uav30:
+    boids: *boids_gains
+  uav31:
+    boids: *boids_gains
+  uav32:
+    boids: *boids_gains
+  uav33:
+    boids: *boids_gains
+  uav34:
+    boids: *boids_gains
+  uav35:
+    boids: *boids_gains
+  uav36:
+    boids: *boids_gains
+  uav37:
+    boids: *boids_gains
+  uav38:
+    boids: *boids_gains
+  uav39:
+    boids: *boids_gains
+  uav40:
+    boids: *boids_gains
+  uav41:
+    boids: *boids_gains
+  uav42:
+    boids: *boids_gains
+  uav43:
+    boids: *boids_gains
+  uav44:
+    boids: *boids_gains
+  uav45:
+    boids: *boids_gains
+  uav46:
+    boids: *boids_gains
+  uav47:
+    boids: *boids_gains
+  uav48:
+    boids: *boids_gains
+  uav49:
+    boids: *boids_gains
+  uav50:
+    boids: *boids_gains
+
+# | ------------------------- robots ------------------------ |
+
+vehicle_names: ["uav1", "uav2", "uav3", "uav4", "uav5", "uav6", "uav7", "uav8", "uav9", "uav10", "uav11", "uav12", "uav13", "uav14", "uav15", "uav16", "uav17", "uav18", "uav19", "uav20", "uav21", "uav22", "uav23", "uav24", "uav25", "uav26", "uav27", "uav28", "uav29", "uav30", "uav31", "uav32", "uav33", "uav34", "uav35", "uav36", "uav37", "uav38", "uav39", "uav40", "uav41", "uav42", "uav43", "uav44", "uav45", "uav46", "uav47", "uav48", "uav49", "uav50"]
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: -8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav2:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: -8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav3:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: -8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav4:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: -8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav5:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: -8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav6:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: -4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav7:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: -4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav8:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: -4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav9:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: -4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav10:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: -4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav11:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: 0.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav12:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: 0.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav13:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: 0.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav14:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: 0.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav15:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: 0.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav16:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: 4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav17:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: 4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav18:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: 4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav19:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: 4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav20:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: 4.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav21:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: 8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav22:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: 8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav23:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: 8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav24:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: 8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav25:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: 8.0, z: 3.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav26:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: -8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav27:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: -8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav28:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: -8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav29:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: -8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav30:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: -8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav31:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: -4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav32:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: -4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav33:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: -4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav34:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: -4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav35:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: -4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav36:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: 0.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav37:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: 0.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav38:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: 0.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav39:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: 0.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav40:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: 0.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav41:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: 4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav42:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: 4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav43:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: 4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav44:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: 4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav45:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: 4.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav46:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -8.0, y: 8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav47:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: -4.0, y: 8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav48:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 0.0, y: 8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav49:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 4.0, y: 8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]
+
+uav50:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn: {x: 8.0, y: 8.0, z: 7.0, heading: 0.0}
+  plugins: ["boids", "neighbor_counter"]

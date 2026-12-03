@@ -1,0 +1,93 @@
+# ROV inspired by the BlueROV2 Heavy: 8 thrusters, 4 vectored horizontal, 4 vertical.
+# Hydrodynamic parameters: C.-J. Wu, "6-DoF Modelling and Control of a Remotely Operated Vehicle", 2018.
+# Body frame FLU, the origin is the center of mass.
+#
+# NOTE: with these diagonal coefficients, the vehicle is pitch-unstable in open loop when moving forward
+# faster than ~0.5 m/s: the Munk moment from the added-mass asymmetry (Z_wdot >> X_udot) exceeds the
+# small hydrostatic restoring moment (center of buoyancy only 2 cm above the center of mass). Fly it with
+# an attitude controller, as the real vehicle is.
+
+bluerov2_heavy:
+
+  mass: 11.5 # [kg]
+
+  inertia:
+    diagonal: [0.16, 0.16, 0.16] # [kg m^2]
+
+  added_mass: [5.5, 12.7, 14.57, 0.12, 0.12, 0.12]
+
+  collision_radius: 0.4 # [m]
+
+  ground_contact:
+    offset: 0.127 # [m]
+
+  hull:
+    # slightly positively buoyant: 114.8 N in fresh water when fully submerged
+    waterplane_area: 0.04607 # [m^2]
+    height: 0.254            # [m]
+    keel_z: -0.127           # [m]
+    center_of_buoyancy: [0.0, 0.0, 0.02] # [m], above the center of mass -> self-righting
+
+  damping:
+    linear: [4.03, 6.22, 5.18, 0.07, 0.07, 0.07]
+    quadratic: [18.18, 21.66, 36.99, 1.55, 1.55, 1.55]
+
+  thrusters:
+
+    names: ["front_left", "front_right", "rear_left", "rear_right", "vertical_front_left", "vertical_front_right", "vertical_rear_left", "vertical_rear_right"]
+
+    front_left:
+      position: [0.156, 0.111, 0.0]
+      direction: [0.7071, -0.7071, 0.0]
+      max_forward: 51.0 # [N]
+      max_reverse: 40.0 # [N]
+      time_constant: 0.1 # [s]
+
+    front_right:
+      position: [0.156, -0.111, 0.0]
+      direction: [0.7071, 0.7071, 0.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1
+
+    rear_left:
+      position: [-0.156, 0.111, 0.0]
+      direction: [0.7071, 0.7071, 0.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1
+
+    rear_right:
+      position: [-0.156, -0.111, 0.0]
+      direction: [0.7071, -0.7071, 0.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1
+
+    vertical_front_left:
+      position: [0.12, 0.218, 0.0]
+      direction: [0.0, 0.0, 1.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1
+
+    vertical_front_right:
+      position: [0.12, -0.218, 0.0]
+      direction: [0.0, 0.0, 1.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1
+
+    vertical_rear_left:
+      position: [-0.12, 0.218, 0.0]
+      direction: [0.0, 0.0, 1.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1
+
+    vertical_rear_right:
+      position: [-0.12, -0.218, 0.0]
+      direction: [0.0, 0.0, 1.0]
+      max_forward: 51.0
+      max_reverse: 40.0
+      time_constant: 0.1

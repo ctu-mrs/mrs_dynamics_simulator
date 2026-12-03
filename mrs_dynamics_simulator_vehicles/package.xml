@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+
+  <name>mrs_dynamics_simulator_vehicles</name>
+
+  <version>0.1.0</version>
+  <description>Vehicle type plugins of the MRS Dynamics Simulator: multirotor (+ its MRS UAV System HW API plugin), fixed-wing, marine, rocket</description>
+
+  <maintainer email="tomas.baca@fel.cvut.cz">klaxalk</maintainer>
+
+  <license>BSD 3-Clause</license>
+
+  <author email="tomas.baca@fel.cvut.cz">klaxalk</author>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>pluginlib</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>std_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>tf2_ros</depend>
+  <depend>eigen</depend>
+
+  <depend>mrs_lib</depend>
+  <depend>mrs_msgs</depend>
+  <depend>mrs_uav_hw_api</depend>
+  <depend>mrs_multirotor_simulator_core</depend>
+  <depend>mrs_dynamics_simulator</depend>
+  <depend>mrs_dynamics_simulator_core</depend>
+  <depend>mrs_dynamics_simulator_msgs</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <!-- Linters -->
+  <test_depend>ament_cmake_clang_format</test_depend>
+  <test_depend>ament_cmake_xmllint</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>
