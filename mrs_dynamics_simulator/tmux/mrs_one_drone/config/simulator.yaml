@@ -1,0 +1,29 @@
+# The MRS Multirotor Simulator's "mrs_one_drone" config, in the dynamics simulator's keys.
+# (The original config also works unmodified, see the README's "Compatibility with the MRS Multirotor Simulator".)
+
+vehicle_names: ["uav1"]
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn:
+    x: 10.0
+    y: 15.0
+    z: 0.0
+    heading: 3.14
+
+  # the multirotor-specific params, override "multirotor/..." from the vehicles' config/multirotor/common.yaml
+  individual_takeoff_platform:
+    enabled: true
+  ground:
+    enabled: false
+
+dynamic:
+  realtime_factor: 1.0 # [-]
+  collisions:
+
+    enabled: false
+    crash: true
+
+    # if crash==false, then the collisions are elastic
+    rebounce: 1.0

@@ -161,6 +161,12 @@ As with the MRS Multirotor Simulator, the multirotors can be flown by the MRS UA
 ros2 launch mrs_dynamics_simulator_vehicles multirotor_hw_api.launch.py uav_name:=uav1
 ```
 
+The `mrs_one_drone` tmux session (ported from the MRS Multirotor Simulator) runs a single x500 with the whole MRS UAV System (core, autostart, takeoff, a goto, rviz):
+
+```bash
+$(ros2 pkg prefix mrs_dynamics_simulator)/share/mrs_dynamics_simulator/tmux/mrs_one_drone/start.sh
+```
+
 ## Compatibility with the MRS Multirotor Simulator
 
 The dynamics simulator is a drop-in replacement of the MRS Multirotor Simulator: replace the package name `mrs_multirotor_simulator` by `mrs_dynamics_simulator`, the rest stays the same.
