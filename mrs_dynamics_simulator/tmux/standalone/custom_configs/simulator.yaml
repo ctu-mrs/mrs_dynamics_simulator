@@ -1,0 +1,15 @@
+# The MRS Multirotor Simulator's "standalone" config, in the dynamics simulator's keys.
+
+vehicle_names: ["uav1"]
+
+vehicle_defaults:
+  publish_tf: true
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "a300"
+  spawn:
+    x: 10.0
+    y: 15.0
+    z: 0.0
+    heading: 3.14

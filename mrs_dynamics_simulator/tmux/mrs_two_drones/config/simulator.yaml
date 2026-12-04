@@ -1,0 +1,31 @@
+# The MRS Multirotor Simulator's "mrs_two_drones" config, in the dynamics simulator's keys.
+
+vehicle_names: [
+  "uav1",
+  "uav2",
+]
+
+vehicle_defaults:
+  publish_tf: true
+
+multirotor:
+  individual_takeoff_platform:
+    enabled: true
+
+uav1:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn:
+    x: 0.0
+    y: 0.0
+    z: 2.0
+    heading: 0.0
+
+uav2:
+  plugin: "mrs_dynamics_simulator_vehicles::Multirotor"
+  model: "x500"
+  spawn:
+    x: 10.0
+    y: 0.0
+    z: 2.0
+    heading: 0.0
